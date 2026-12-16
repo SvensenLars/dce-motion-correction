@@ -1,0 +1,23 @@
+# Never commit image data or results
+*.mhd
+*.raw
+*.nii
+*.nii.gz
+*.nrrd
+*.dcm
+*.IMA
+*.mat
+*.h5
+data/
+results/
+work/
+
+# elastix output
+elastix.log
+transformix.log
+IterationInfo.*
+TransformParameters.*
+
+# System files
+.DS_Store
+*.asv

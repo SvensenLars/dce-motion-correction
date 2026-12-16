@@ -1,0 +1,45 @@
+// Groupwise rigid motion correction of a DCE-MRI series (x y z t), elastix 5.
+// Metric: PCAMetric2 (Huizinga et al., Med Image Anal 2016). The series is treated as low-rank
+// in time, so smooth contrast enhancement is not penalised, but misalignment is.
+// One 3D rigid (Euler) transform per frame. No reference frame: the frames are moved to
+// their average position (zero average displacement).
+// dce_motion_correct.m adds (CenterOfRotation i j k) = the tumour centre for each run.
+// Without it, elastix rotates about the image corner, and shifts mix with rotations.
+// RandomCoordinate sampling (off-grid samples): grid-aligned samples can favour half-voxel
+// offsets that smooth the noise, which shows up as false motion.
+// Extra smoothing along z at every level (thick slices are noisy along z).
+// Cubic B-spline for the final resampling (less blur than linear).
+(FixedInternalImagePixelType "float")
+(MovingInternalImagePixelType "float")
+(FixedImageDimension 4)
+(MovingImageDimension 4)
+(UseDirectionCosines "true")
+(Registration "MultiResolutionRegistration")
+(Metric "PCAMetric2")
+(Transform "EulerStackTransform")
+(Optimizer "AdaptiveStochasticGradientDescent")
+(Interpolator "ReducedDimensionBSplineInterpolator")
+(ResampleInterpolator "FinalReducedDimensionBSplineInterpolator")
+(Resampler "DefaultResampler")
+(BSplineInterpolationOrder 1)
+(FinalBSplineInterpolationOrder 3)
+(UseZeroAverageDisplacementConstraint "true")
+(AutomaticScalesEstimation "true")
+(AutomaticTransformInitialization "false")
+(HowToCombineTransforms "Compose")
+(FixedImagePyramid "FixedSmoothingImagePyramid")
+(MovingImagePyramid "MovingSmoothingImagePyramid")
+(NumberOfResolutions 3)
+(ImagePyramidSchedule 4 4 1 0  2 2 1 0  1 1 1 0)
+(ImageSampler "RandomCoordinate")
+(NumberOfSpatialSamples 8192)
+(NewSamplesEveryIteration "true")
+(CheckNumberOfSamples "true")
+(MaximumNumberOfSamplingAttempts 50)
+(ErodeMask "false")
+(MaximumNumberOfIterations 600)
+(AutomaticParameterEstimation "true")
+(WriteResultImage "false")
+(ResultImageFormat "mhd")
+(ResultImagePixelType "float")
+(DefaultPixelValue 0)

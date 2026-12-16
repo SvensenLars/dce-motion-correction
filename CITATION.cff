@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with elastix and the PCA-based groupwise method."
+title: "dce-motion-correction: groupwise rigid motion correction of DCE-MRI with elastix"
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Svensen
+    given-names: Lars
+    affiliation: "Oslo University Hospital and University of Oslo, Norway"
+references:
+  - type: article
+    title: "elastix: a toolbox for intensity-based medical image registration"
+    authors:
+      - family-names: Klein
+        given-names: S.
+      - family-names: Staring
+        given-names: M.
+    journal: "IEEE Transactions on Medical Imaging"
+    volume: 29
+    start: 196
+    end: 205
+    year: 2010
+  - type: article
+    title: "Fast parallel image registration on CPU and GPU for diagnostic classification of Alzheimer's disease"
+    authors:
+      - family-names: Shamonin
+        given-names: D. P.
+    journal: "Frontiers in Neuroinformatics"
+    volume: 7
+    start: 50
+    year: 2014
+  - type: article
+    title: "PCA-based groupwise image registration for quantitative MRI"
+    authors:
+      - family-names: Huizinga
+        given-names: W.
+      - family-names: Klein
+        given-names: S.
+    journal: "Medical Image Analysis"
+    volume: 29
+    start: 65
+    end: 78
+    year: 2016
